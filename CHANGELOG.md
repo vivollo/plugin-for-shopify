@@ -31,5 +31,10 @@ Vivollo API).
 
 ### Changed
 
+- Three new scopes, `unauthenticated_read_product_listings`, `unauthenticated_read_checkouts`
+  and `unauthenticated_write_checkouts`, in both configurations. The Vivollo API uses them to
+  create the store's public Storefront access token, so the widget's Add to cart works on
+  password-locked stores (every development store). Installed stores keep working without a
+  token until their owner approves the scopes.
 - Webhook and extension API version 2026-10.
 - `shopify.app.toml` is now the development app's configuration, pointed at staging.
