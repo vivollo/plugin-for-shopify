@@ -96,6 +96,28 @@ record `8de2b02d…`); `shopify.app.toml` is a separate development app pointed 
 keeps `shopify app dev` and `shopify app deploy` without `--config prod` from changing the
 public app.
 
+### Access scopes
+
+Both files request the same scopes, all in `scopes` (none in `optional_scopes`).
+
+| Scope | Why |
+| --- | --- |
+| `read_products` | Catalogue sync and product answers |
+| `read_orders` | Order status answers (needs protected customer data approval) |
+| `write_discounts` | Coupons the assistant creates |
+| `read_legal_policies` | Policy answers |
+| `read_online_store_pages` | Store page answers |
+| `read_markets` | The domains each market serves the storefront on |
+| `unauthenticated_read_product_listings` | The widget's cart reads its products and variants through the Storefront API |
+| `unauthenticated_read_checkouts` | The widget's cart (Storefront API `cart` reads) |
+| `unauthenticated_write_checkouts` | The widget's cart (Storefront API cart mutations) |
+
+The three `unauthenticated_*` scopes let the Vivollo API create the store's public Storefront
+access token (`storefrontAccessTokenCreate`). Without the token a password-locked store, which
+includes every development store, refuses the cart with "Online Store channel is locked". An
+installed store is asked to approve new scopes when its owner next opens the app; until then
+the Vivollo API calls the Storefront API without a token, as before.
+
 ### Before the first production deploy (blockers)
 
 Do not run `npm run deploy:prod` until all three are done:
