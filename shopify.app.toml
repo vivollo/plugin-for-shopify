@@ -16,7 +16,7 @@ automatically_update_urls_on_dev = false
 [access_scopes]
 # Plan §6 for each scope's reason. `read_orders` and the orders/* topics below need protected
 # customer data approval on this app too; without it, drop them together (plan §0.4).
-scopes = "read_products,read_orders,write_discounts,read_legal_policies,read_online_store_pages"
+scopes = "read_products,read_orders,write_discounts,read_legal_policies,read_online_store_pages,read_markets"
 
 [auth]
 redirect_urls = ["https://REPLACE-staging-panel-host/shopify"]
