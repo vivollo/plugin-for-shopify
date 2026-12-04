@@ -1,0 +1,44 @@
+{%- comment -%}
+  Vivollo chat: the app embed (handle `chat`, from this file's name). Never rename this
+  file: the theme editor's activation deep link (`activateAppId={client_id}/chat`) and every
+  merchant's switched-on embed are bound to the name.
+
+  Prints only the page context the widget's Shopify driver reads; the loader
+  (`assets/loader.js`, added by the schema below) asks the Vivollo API whether this
+  storefront shows a widget. Every value goes through `| json`, so nothing a merchant or
+  shopper typed can close the script element. Ids are printed as strings: Shopify's numeric
+  ids pass 2^53, past what a JavaScript number holds exactly.
+{%- endcomment -%}
+{%- liquid
+  assign vivollo_on_product = false
+  if request.page_type == 'product'
+    assign vivollo_on_product = true
+  endif
+-%}
+<script type="application/json" id="vivollo-storefront">
+  {
+    "v": 1,
+    "shop": {{ shop.permanent_domain | json }},
+    "page_type": {{ request.page_type | json }},
+    "product_id": {% if vivollo_on_product %}{{ product.id | append: '' | json }}{% else %}null{% endif %},
+    "variant_id": {% if vivollo_on_product %}{{ product.selected_or_first_available_variant.id | append: '' | json }}{% else %}null{% endif %},
+    "customer_id": {% if customer %}{{ customer.id | append: '' | json }}{% else %}null{% endif %},
+    "country": {{ localization.country.iso_code | json }},
+    "language": {{ request.locale.iso_code | json }},
+    "root": {{ routes.root_url | json }}
+  }
+</script>
+
+{% schema %}
+{
+  "name": "t:blocks.chat.name",
+  "target": "body",
+  "javascript": "loader.js",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks.chat.settings.about.content"
+    }
+  ]
+}
+{% endschema %}

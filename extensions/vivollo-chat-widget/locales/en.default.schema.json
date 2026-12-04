@@ -1,0 +1,12 @@
+{
+  "blocks": {
+    "chat": {
+      "name": "AI chat",
+      "settings": {
+        "about": {
+          "content": "Shows your Vivollo AI assistant as a chat bubble on every page. Its look and greeting are set in the Vivollo app in your Shopify admin."
+        }
+      }
+    }
+  }
+}

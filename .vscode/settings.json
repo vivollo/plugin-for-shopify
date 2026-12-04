@@ -3,15 +3,5 @@
         "plugin-for-shopify/.vscode/mcp.json: shopify-dev-mcp": {
             "allowedModels": []
         }
-    },
-    "editor.defaultFormatter": "biomejs.biome",
-    "editor.formatOnSave": true,
-    "[typescriptreact]": {
-        "editor.formatOnSave": true,
-        "editor.defaultFormatter": "biomejs.biome"
-    },
-    "[typescript]": {
-        "editor.formatOnSave": true,
-        "editor.defaultFormatter": "biomejs.biome"
     }
 }

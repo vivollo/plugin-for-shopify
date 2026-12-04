@@ -1,39 +1,63 @@
-# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+# Production configuration of the public Vivollo app (Partner record 8de2b02d…, plan K4).
+# Deploy with `npm run deploy:prod` (`shopify app deploy --config prod`) only on the dev
+# store day: nothing here reaches a store before that (plan §1.8, §12.1).
+# Reference: https://shopify.dev/docs/apps/build/cli-for-apps/app-configuration
 
 client_id = "8de2b02dfd27e5a76ebfed691f41deba"
 name = "Vivollo"
-application_url = "https://embed.vivollo.com"
+# The App Home slug, also the `{app_handle}` of the hosted pricing page
+# (`shopify://admin/charges/{app_handle}/pricing_plans`) and core-api's SHOPIFY_APP_HANDLE.
+# Changing it later breaks admin links.
+handle = "vivollo"
+application_url = "https://apps.vivollo.com/shopify"
 embedded = true
 
 [build]
-automatically_update_urls_on_dev = true
-
-[webhooks]
-api_version = "2026-01"
-
-  [[webhooks.subscriptions]]
-  topics = [ "app/scopes_update" ]
-  uri = "/webhooks/app/scopes_update"
-
-  [[webhooks.subscriptions]]
-  uri = "/webhooks/customers/data-request"
-  compliance_topics = [ "customers/data_request" ]
-
-  [[webhooks.subscriptions]]
-  uri = "/webhooks/customers/redact"
-  compliance_topics = [ "customers/redact" ]
-
-  [[webhooks.subscriptions]]
-  uri = "/webhooks/shop/redact"
-  compliance_topics = [ "shop/redact" ]
-
-  [[webhooks.subscriptions]]
-  topics = [ "app/uninstalled" ]
-  uri = "/webhooks/app/uninstalled"
+# No web process here: core-ui serves the app, so `app dev` must never rewrite its URLs.
+automatically_update_urls_on_dev = false
 
 [access_scopes]
-# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "read_content,read_customers,read_fulfillments,read_inventory,read_legal_policies,read_locations,read_online_store_pages,read_orders,read_products,read_themes,write_customers"
+# Plan §6 for each scope's reason. If protected customer data approval is late, drop
+# `read_orders` together with the orders/* topics below (plan §0.4).
+scopes = "read_products,read_orders,write_discounts,read_legal_policies,read_online_store_pages"
 
 [auth]
-redirect_urls = [ "https://embed.vivollo.com/api/auth" ]
+redirect_urls = ["https://apps.vivollo.com/shopify"]
+
+[pos]
+embedded = false
+
+[webhooks]
+api_version = "2026-10"
+
+  # App notices: the three mandatory privacy topics and the app's own lifecycle, signed with
+  # the app secret and answered by core-api's notice door.
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+  topics = ["app/uninstalled", "app/scopes_update"]
+  uri = "https://api.vivollo.com/marketplace/notices/shopify"
+
+  # Catalogue and order changes: a signal to read the resource again, so the body carries
+  # ids only and never a shopper's personal data.
+  [[webhooks.subscriptions]]
+  topics = ["products/create", "products/update", "products/delete", "orders/create", "orders/updated"]
+  uri = "https://api.vivollo.com/marketplace/webhooks/shopify/events"
+  include_fields = ["id", "admin_graphql_api_id", "updated_at"]
+
+  [[webhooks.subscriptions]]
+  topics = ["shop/update", "app_subscriptions/update"]
+  uri = "https://api.vivollo.com/marketplace/webhooks/shopify/events"
+
+[network_access]
+# Every origin the storefront widget loads from or connects to (plan §8). Shopify's own
+# domains (cdn.shopify.com) may not be listed. Add the production media host (plan S5)
+# before the first deploy; a missing origin breaks the widget on the storefront, not the
+# deploy.
+allowed_sources = [
+  "https://cdn.vivollo.com",
+  "https://api.vivollo.com",
+  "wss://reverb.vivollo.com",
+  "https://notify.bugsnag.com",
+  "https://sessions.bugsnag.com",
+]
+allowed_navigation_hosts = ["vivollo.com"]
