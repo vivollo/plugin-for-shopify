@@ -1,0 +1,12 @@
+{
+  "blocks": {
+    "chat": {
+      "name": "Yapay zekâ sohbeti",
+      "settings": {
+        "about": {
+          "content": "Vivollo yapay zekâ asistanınızı her sayfada bir sohbet balonu olarak gösterir. Görünümü ve karşılama mesajı Shopify yöneticinizdeki Vivollo uygulamasından ayarlanır."
+        }
+      }
+    }
+  }
+}

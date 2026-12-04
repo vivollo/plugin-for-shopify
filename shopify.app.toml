@@ -1,19 +1,54 @@
-# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+# Development configuration: a separate Dev Dashboard app pointed at staging, so nothing run
+# here can change the public app (shopify.app.prod.toml). Same structure as production;
+# only the app and the hosts differ. Fill in the values marked REPLACE before the first
+# `shopify app dev` (README, "Configurations").
+# Reference: https://shopify.dev/docs/apps/build/cli-for-apps/app-configuration
 
-client_id = "8de2b02dfd27e5a76ebfed691f41deba"
-name = "Vivollo"
-application_url = "https://embed.vivollo.com"
+client_id = "REPLACE_WITH_DEV_APP_CLIENT_ID"
+name = "Vivollo (dev)"
+application_url = "https://REPLACE-staging-panel-host/shopify"
 embedded = true
 
 [build]
-automatically_update_urls_on_dev = true
-
-[webhooks]
-api_version = "2026-01"
+# No web process here: core-ui serves the app, so `app dev` must never rewrite its URLs.
+automatically_update_urls_on_dev = false
 
 [access_scopes]
-# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "read_content,read_customers,read_fulfillments,read_inventory,read_legal_policies,read_locations,read_online_store_pages,read_orders,read_products,read_themes,write_customers"
+# Plan §6 for each scope's reason. `read_orders` and the orders/* topics below need protected
+# customer data approval on this app too; without it, drop them together (plan §0.4).
+scopes = "read_products,read_orders,write_discounts,read_legal_policies,read_online_store_pages"
 
 [auth]
-redirect_urls = [ "https://embed.vivollo.com/api/auth" ]
+redirect_urls = ["https://REPLACE-staging-panel-host/shopify"]
+
+[pos]
+embedded = false
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+  topics = ["app/uninstalled", "app/scopes_update"]
+  uri = "https://REPLACE-staging-api-host/marketplace/notices/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = ["products/create", "products/update", "products/delete", "orders/create", "orders/updated"]
+  uri = "https://REPLACE-staging-api-host/marketplace/webhooks/shopify/events"
+  include_fields = ["id", "admin_graphql_api_id", "updated_at"]
+
+  [[webhooks.subscriptions]]
+  topics = ["shop/update", "app_subscriptions/update"]
+  uri = "https://REPLACE-staging-api-host/marketplace/webhooks/shopify/events"
+
+[network_access]
+# The loader in the theme extension always asks the production API, so production's
+# origins are declared here too; add the staging hosts the widget uses beside them.
+allowed_sources = [
+  "https://cdn.vivollo.com",
+  "https://api.vivollo.com",
+  "wss://reverb.vivollo.com",
+  "https://notify.bugsnag.com",
+  "https://sessions.bugsnag.com",
+]
+allowed_navigation_hosts = ["vivollo.com"]
