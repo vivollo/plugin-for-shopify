@@ -19,7 +19,9 @@ automatically_update_urls_on_dev = false
 [access_scopes]
 # Plan §6 for each scope's reason. If protected customer data approval is late, drop
 # `read_orders` together with the orders/* topics below (plan §0.4).
-scopes = "read_products,read_orders,write_discounts,read_legal_policies,read_online_store_pages"
+# `read_markets`: the domains each market serves the storefront on, so the widget recognises
+# its own store on every one of them (replaces the deprecated `Shop.domains`).
+scopes = "read_products,read_orders,write_discounts,read_legal_policies,read_online_store_pages,read_markets"
 
 [auth]
 redirect_urls = ["https://apps.vivollo.com/shopify"]
