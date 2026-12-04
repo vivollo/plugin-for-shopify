@@ -21,7 +21,13 @@ automatically_update_urls_on_dev = false
 # `read_orders` together with the orders/* topics below (plan §0.4).
 # `read_markets`: the domains each market serves the storefront on, so the widget recognises
 # its own store on every one of them (replaces the deprecated `Shop.domains`).
-scopes = "read_products,read_orders,write_discounts,read_legal_policies,read_online_store_pages,read_markets"
+# `unauthenticated_*` (three): the Vivollo API creates the store's public Storefront access
+# token (`storefrontAccessTokenCreate`) and sends it on its Storefront cart calls. Without it,
+# a password-locked store (every development store) answers "Online Store channel is locked"
+# and the widget's Add to cart fails. They must be in `scopes`: `optional_scopes` does not
+# count for the token. The checkout pair builds the cart; product listings reads the cart's
+# products and variants.
+scopes = "read_products,read_orders,write_discounts,read_legal_policies,read_online_store_pages,read_markets,unauthenticated_read_product_listings,unauthenticated_read_checkouts,unauthenticated_write_checkouts"
 
 [auth]
 redirect_urls = ["https://apps.vivollo.com/shopify"]
