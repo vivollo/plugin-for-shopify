@@ -23,6 +23,8 @@ Vivollo API).
   this storefront shows a widget and adds the bundle from `cdn.vivollo.com/widget/` with tracking held
   until consent.
 - Theme editor copy in English and Turkish (`locales/*.schema.json`).
+- `vivollo-sidekick`: two read-only Sidekick tools, the chat report and the questions the
+  assistant could not answer, read from the Vivollo API with Shopify's token.
 - `shopify.app.prod.toml` for the public app: scopes, webhook subscriptions (privacy topics,
   app lifecycle, products, orders, shop, subscriptions), `[network_access]`, `[pos]`.
 - The loader marks theme editor and theme preview pages with `preview=1`.

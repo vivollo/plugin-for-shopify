@@ -1,0 +1,26 @@
+[
+  {
+    "$schema": "https://extensions.shopifycdn.com/shopifycloud/schemas/v1/tool.json",
+    "name": "get_chat_report",
+    "description": "How the store's chat assistant did over a period: conversations, share solved without staff, sales and orders from the chat, what customers asked about, best sellers in chat, satisfaction, and how many customers are waiting for a reply now.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "period": {
+          "type": "string",
+          "enum": ["7d", "30d", "90d"],
+          "description": "The last 7, 30 or 90 days, today included. 30d when the merchant names none."
+        }
+      }
+    }
+  },
+  {
+    "$schema": "https://extensions.shopifycdn.com/shopifycloud/schemas/v1/tool.json",
+    "name": "get_unanswered_questions",
+    "description": "Questions customers asked in the chat that the assistant had no answer to, most asked first, with how many conversations asked each. The merchant can write the answers in Vivollo.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  }
+]
