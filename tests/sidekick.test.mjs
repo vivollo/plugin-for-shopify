@@ -17,7 +17,7 @@ const ANSWERS = {
       conversations: metric(1284),
       automation_rate: metric(0.82, {delta: 4, delta_kind: 'points', unit: 'ratio'}),
       handovers: metric(231, {delta: null}),
-      revenue_direct: metric(4200, {unit: 'currency', orders: 37}),
+      revenue_direct: metric(420050, {unit: 'currency', previous: null, orders: 37}),
       revenue_assisted: withheld,
     },
     live: {handovers_pending: {count: 3, oldest_at: null}},
@@ -65,7 +65,8 @@ test('the report is a summary, and what is held back is null', async () => {
   assert.deepEqual(report.conversations, {value: 1284, unit: 'count', previous: 1284, change: '+17%'});
   assert.equal(report.solved_without_staff.change, '+4 points');
   assert.equal(report.handed_to_staff.change, null);
-  assert.deepEqual([report.sales_from_assistant.unit, report.sales_from_assistant.orders], ['EUR', 37]);
+  // 420050 minor units are 4,200.50 euros.
+  assert.deepEqual(report.sales_from_assistant, {value: 4200.5, unit: 'EUR', previous: null, change: '+17%', orders: 37});
   assert.equal(report.sales_helped_by_assistant, null);
   assert.equal(report.asked_about.length, 5);
   assert.deepEqual(report.waiting_for_a_reply_now, {customers: 3, url: 'app://conversations'});

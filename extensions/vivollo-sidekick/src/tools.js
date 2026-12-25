@@ -103,10 +103,18 @@ function figure(metric) {
   };
 }
 
+/** Money arrives in minor units; every currency a store settles in here has two digits. */
 function money(metric, currency) {
   const known = figure(metric);
+  if (known === null) return null;
 
-  return known && {...known, unit: currency, orders: metric.orders ?? null};
+  return {
+    ...known,
+    value: known.value / 100,
+    previous: known.previous === null ? null : known.previous / 100,
+    unit: currency,
+    orders: metric.orders ?? null,
+  };
 }
 
 /** `delta` as the merchant reads it: "+17%" of the last period, or "+4 points". */
