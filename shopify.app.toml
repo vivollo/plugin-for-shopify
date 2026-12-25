@@ -27,6 +27,11 @@ scopes = "read_products,read_orders,write_discounts,read_legal_policies,read_onl
 [auth]
 redirect_urls = ["https://REPLACE-staging-panel-host/shopify"]
 
+[sidekick]
+# Shopify routes a merchant's question to the app by this line; it covers every tool in
+# `extensions/vivollo-sidekick`.
+extensions_summary = "Read reports of the store's Vivollo chat assistant: conversations, sales and orders from chat, what customers ask about, satisfaction, customers waiting for a reply, and questions the assistant could not answer"
+
 [pos]
 embedded = false
 

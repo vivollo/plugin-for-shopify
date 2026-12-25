@@ -22,7 +22,12 @@ extensions/vivollo-chat-widget/
   blocks/chat.liquid        the app embed; handle `chat`
   assets/loader.js          storefront loader (ES5, under 10 KB)
   locales/*.schema.json     theme editor copy, English and Turkish
-tests/loader.test.mjs       loader tests (`npm test`)
+extensions/vivollo-sidekick/
+  shopify.extension.toml    Sidekick data extension (target `admin.app.tools.data`)
+  tools.json                the tools' names, descriptions and inputs
+  instructions.md           how Sidekick should use and read them
+  src/                      the tools; plain JavaScript, no dependency
+tests/*.test.mjs            loader and Sidekick tests (`npm test`)
 ```
 
 A theme app extension may only contain `assets/`, `blocks/`, `locales/` and `snippets/`; the
@@ -88,6 +93,18 @@ While the embed is on, every storefront page gets:
    `script[data-vivollo-chat-widget]`), stops it. A store that pasted the panel's embed
    snippet into its theme therefore never asks, so the panel never records a sighting of the
    embed there; the merchant should remove the snippet and switch the embed on instead.
+
+## Sidekick
+
+`extensions/vivollo-sidekick` lets the merchant ask Shopify's assistant about their chat: how
+it did over 7, 30 or 90 days, and which questions the assistant could not answer. The tools
+only read, from the API the embedded app reads (`https://api.vivollo.com/embedded/v1`), with
+the ID token Shopify gives the extension; answers link into the app with `app://` addresses.
+Like the loader, they always ask the production API, which takes only the public app's token,
+so on the development app they answer that Vivollo could not be read.
+
+The summary Shopify routes questions by is `[sidekick] extensions_summary` in both TOML files.
+Change it with the tools. Sidekick skips slow tools, and takes at most 4,000 tokens an answer.
 
 ## Configurations
 

@@ -1,0 +1,14 @@
+api_version = "2026-10"
+
+[[extensions]]
+# The CLI writes this extension's uid on the first `shopify app dev` or deploy; commit it then.
+type = "ui_extension"
+name = "Vivollo reports"
+handle = "vivollo-sidekick"
+description = "Answers questions about the store's Vivollo chat assistant: how many customers it talked to, how many it answered without staff, sales and orders that came from the chat, what customers ask about most, best sellers in chat, customer satisfaction, how many customers are waiting for a reply now, and questions the assistant could not answer."
+
+  [[extensions.targeting]]
+  target = "admin.app.tools.data"
+  module = "./src/index.js"
+  tools = "./tools.json"
+  instructions = "./instructions.md"
